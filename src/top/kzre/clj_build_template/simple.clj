@@ -73,12 +73,15 @@
 
   (jar params))
 
-(defn install [{:keys [template artifact version]
+(defn install [{:keys [template artifact version uber?]
                 :as _params}]
   (b/install {:basis    (template/basis)
               :lib       (template/lib template artifact )
               :version   version
-              :jar-file  (template/jar-file template artifact version)
+              :jar-file
+              (if uber?
+                (template/uberjar-file template artifact version)
+                (template/jar-file template artifact version))
               :class-dir (template/class-dir)}))
 
 (defn install* [params]
