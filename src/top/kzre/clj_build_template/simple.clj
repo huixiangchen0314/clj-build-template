@@ -88,7 +88,6 @@
 (defn uber [{:keys [template artifact version
                     main]
              :as params}]
-  {:pre [(some? main)]}
   (write-pom params)
   (copy-src params)
   (copy-resources params)
