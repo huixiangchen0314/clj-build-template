@@ -10,7 +10,6 @@
    :src-dirs ["src"]
    :resource-dirs ["resources"]
    :github-account (github/account)
-   :github-url (str "https://github.com/" (github/account))
    :group (git/group-id)})
 
 (defn dist-dir [] "target")
@@ -24,11 +23,13 @@
 (defn jar-file [template artifact version]
   (format "target/%s-%s.jar" (name (lib template artifact)) version))
 
-(defn github-repo-url [template artifact]
-  (str (:github-url template) "/" (name artifact)))
+
 
 (defn github-repo-id [template artifact]
  (str (:github-account template) "/" (name artifact)) )
+
+(defn github-repo-url [template artifact]
+  (str "https://github.com/" (github-repo-id template artifact)))
 
 (defn github-scm [tempalte artifact]
   (str "scm:git:git://github.com/" (github-repo-id tempalte artifact) ".git"))
@@ -39,16 +40,17 @@
 (def basis (memoize basis*))
 
 (defn pom-params [template artifact version]
-  (let [id-repo (github-repo-url template artifact)]
+  (let [gh-url (github-repo-url template artifact)
+        gh-scm (github-scm template artifact)]
     {:class-dir (class-dir)
      :lib       (lib template artifact)
      :version   version
      :basis     (basis)
      :src-dirs  ["src"]
-     :scm       {:url                 (str "https://github.com/" id-repo)
-                 :connection          (str "scm:git:git://github.com/" id-repo ".git")
-                 :developerConnection (str "scm:git:git://github.com/" id-repo ".git")
+     :scm       {:url                 gh-url
+                 :connection          gh-scm
+                 :developerConnection gh-scm
                  :tag                 (str "v" version)}
      :pom-data  [[:description "kzre-clj-build-template"]
-                 [:url          (str "https://github.com/" id-repo)]
+                 [:url          gh-url]
                  ]} ))

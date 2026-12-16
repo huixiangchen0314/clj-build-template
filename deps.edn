@@ -9,7 +9,7 @@
  :aliases
  {:build
   {:deps {io.github.huixiangchen0314/clj-build-template
-          {:git/sha "711f64a8966accc0364ada5b841d0bdacbc9cc93"}}
+          {:git/sha "826693f590b6d399aa81fed78b1d7f9d3199737a"}}
    :ns-default build}
   :run
   {:extra-paths ["target/classes"]
