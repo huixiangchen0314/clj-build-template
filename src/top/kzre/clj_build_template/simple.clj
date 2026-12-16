@@ -38,7 +38,9 @@
   (b/write-pom
     (cond->
       (template/pom-params template artifact version)
-      licenses (update :pom-data into [:licenses licenses]))))
+      licenses (update :pom-data
+                       (fn [v]
+                         (conj v (into [:licenses ] licenses)))))))
 
 (defn compile-java [{:keys [template src-dirs java-version]}]
   (let [java-version (or java-version (:java-version template))
