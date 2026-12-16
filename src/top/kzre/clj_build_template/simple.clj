@@ -33,12 +33,12 @@
     (b/copy-dir {:src-dirs resource-dirs
                  :target-dir (template/class-dir)})))
 
-(defn- write-pom [{:keys [template artifact version lisences]
+(defn- write-pom [{:keys [template artifact version licenses]
                   :as _params}]
   (b/write-pom
     (cond->
       (template/pom-params template artifact version)
-      lisences (assoc-in [:pom-data :licenses] lisences))))
+      licenses (update :pom-data into [:licenses licenses]))))
 
 (defn compile-java [{:keys [template src-dirs java-version]}]
   (let [java-version (or java-version (:java-version template))
