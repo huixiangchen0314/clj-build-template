@@ -10,7 +10,7 @@
    :src-dirs ["src"]
    :resource-dirs ["resources"]
    :github-account (github/account)
-   :github-url (str "https://github.com" (github/account))
+   :github-url (str "https://github.com/" (github/account))
    :group (git/group-id)})
 
 (defn dist-dir [] "target")
