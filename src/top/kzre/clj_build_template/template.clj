@@ -51,6 +51,5 @@
                  :connection          gh-scm
                  :developerConnection gh-scm
                  :tag                 (str "v" version)}
-     :pom-data  [[:description "kzre-clj-build-template"]
-                 [:url          gh-url]
+     :pom-data  [[:url          gh-url]
                  ]} ))

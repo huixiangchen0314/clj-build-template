@@ -33,11 +33,12 @@
     (b/copy-dir {:src-dirs resource-dirs
                  :target-dir (template/class-dir)})))
 
-(defn- write-pom [{:keys [template artifact version licenses]
+(defn- write-pom [{:keys [template artifact version licenses description]
                   :as _params}]
   (b/write-pom
     (cond->
       (template/pom-params template artifact version)
+      description (update :pom-data (fn [v] (conj v [:description description])))
       licenses (update :pom-data
                        (fn [v]
                          (conj v (into [:licenses ] licenses)))))))
